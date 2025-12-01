@@ -1,0 +1,74 @@
+Code First
+using System.ComponentModel.DataAnnotations.Schema;
+
+appsettings.json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "BookStoreString":  "Server=.\\SQL2019; database=K64cnt_qlhanghoa; Trusted_Connection=True; TrustServerCertificate=True"(tulay)
+  }
+}
+
+
+package Manager Consonle
+Add-Migration v1
+Update-Database
+
+
+Program
+
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// ?? Ðang ký MVC
+builder.Services.AddControllersWithViews();
+
+// ?? Ðang ký DbContext (thay th? cho Startup)
+builder.Services.AddDbContext<BookManagementContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("BookStoreString")));
+
+var app = builder.Build();
+
+// ?? C?u hình pipeline request
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.Run();
+
+
+
+
+
+//appsettings.Development.json
+{
+  "ConnectionStrings": {
+    "BookStoreString": "Server=localhost\\SQLEXPRESS;Database=Lab9CodeFirstDB;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True;"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}

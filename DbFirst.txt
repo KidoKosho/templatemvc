@@ -1,0 +1,12 @@
+DbFirst
+Scaffold-DbContext "Server=localhost\SQLEXPRESS;Database=QLHangHoa;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models
+
+
+appsettings.json
+"ConnectionStrings": {
+  "BookStoreConnectionString": "Server=.\\SQL2019; database=K64cnt_qlhanghoa; Trusted_Connection=True; TrustServerCertificate=True"
+}
+
+Program.cs
+var connectionString = builder.Configuration.GetConnectionString("BookStoreConnectionString");
+builder.Services.AddDbContext<BookStore2306Context>(x => x.UseSqlServer(connectionString));

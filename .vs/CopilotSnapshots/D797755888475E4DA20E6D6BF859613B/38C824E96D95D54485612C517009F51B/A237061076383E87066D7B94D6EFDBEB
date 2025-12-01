@@ -1,0 +1,77 @@
+﻿
+<!DOCTYPE HTML>
+<head>
+	<title>Free Home Shoppe Website Template | Home :: w3layouts</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<link href="css/style.css" rel="stylesheet" type="text/css" media="all" />
+</head>
+<body>
+	<!-- Begin Wrap -->
+	<div class="wrap">
+		<!-- Begin Header -->
+		<!-- End Header -->
+        <partial name="THV_Header" />
+		<!-- Begin Main --><!-- End Main -->
+		@RenderBody()
+	</div>
+	<!-- End Wrap -->
+	<!-- Begin Footer -->
+	<partial name="THV_Footer" />
+	<!-- End Footer -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+	
+	<script>
+		$(document).ready(function () {
+			 $('.menu ul').html('');
+			 let item = `<li class="active"><a href="/" data-id="0">Trần Hoàng Việt</a></li>`;
+			 $.ajax({
+				    url: '/Home/THV_LoadLoaiHang',
+					dataType:'Json',
+					success:function(response){
+						console.log(response);
+						response.forEach(row => {
+							item += `<li><a href="/#" data-id="${row.maLoai}">${row.tenLoai}</a></li>`
+						})
+						item += `</ul>`;
+                    }
+			 })
+             $('.menu ul').html(item);
+        });
+	</script>
+	<script>
+		$(document).ready({
+			$('.content .section group').html('');
+			let item = '';
+			$.ajax({
+				url : '/Home/THV_Byloaihang',
+				data: {
+					id:null,
+				},
+				dataType: 'Json',
+				success: function (response) {
+					console.log(response);
+                    response.forEach(row => {
+						item += 
+						`<div class="grid_1_of_4 images_1_of_4">
+						<a href="preview.html"><img src="${row.anh}" alt="" /></a>
+						<h2>${row.tenHang}</h2>
+						<div class="price-details">
+							<div class="price-number">
+								<p><span class="rupees">${row.gia}</span></p>
+							</div>
+							<div class="add-cart">
+								<h4><a href="preview.html">Add to Cart</a></h4>
+							</div>
+							<div class="clear"></div>
+						</div>
+						</div>`;
+					})
+                }
+			})
+		});
+	</script>
+</body>
+</html>
