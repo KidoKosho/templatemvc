@@ -1,0 +1,77 @@
+/* ===== Validation cơ bản ===== */
+
+[Required(ErrorMessage = "Không được để trống.")]
+
+[StringLength(255, MinimumLength = 3,
+    ErrorMessage = "Độ dài phải từ 3 đến 255 ký tự.")]
+
+[Range(1, 100,
+    ErrorMessage = "Giá trị phải từ 1 đến 100.")]
+
+[Range(typeof(DateTime), "1/1/2000", "12/31/2030",
+    ErrorMessage = "Ngày phải nằm trong khoảng 2000 - 2030.")]
+
+/* ===== Kiểm tra số ===== */
+
+[RegularExpression(@"^\d+$",
+    ErrorMessage = "Chỉ được nhập số nguyên.")]
+
+[RegularExpression(@"^\d{1,3}(\.\d{1,2})?$",
+    ErrorMessage = "Giá trị phải là số và tối đa 2 chữ số thập phân.")]
+
+/* ===== Email, SĐT, Tên ===== */
+
+[EmailAddress(ErrorMessage = "Email không hợp lệ.")]
+
+[RegularExpression(@"^(03|05|07|08|09)\d{8}$",
+    ErrorMessage = "Số điện thoại không hợp lệ.")]
+
+[RegularExpression(@"^[a-zA-Z\s]+$",
+    ErrorMessage = "Chỉ được dùng chữ cái và khoảng trắng.")]
+
+/* ===== Kiểm tra file ===== */
+
+[RegularExpression(@"^.*\.(jpg|jpeg|png|gif|tiff|webp)$",
+    ErrorMessage = "Chỉ chấp nhận ảnh: jpg, jpeg, png, gif, tiff, webp.")]
+
+[RegularExpression(@"^.*\.(pdf|doc|docx)$",
+    ErrorMessage = "Chỉ chấp nhận file: pdf, doc, docx.")]
+
+/* ===== Mật khẩu mạnh ===== */
+
+[RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$",
+    ErrorMessage = "Mật khẩu phải có chữ hoa, thường, số, ký tự đặc biệt và >= 8 ký tự.")]
+
+/* ===== Username (hay thi) ===== */
+
+[RegularExpression(@"^[a-zA-Z0-9._-]{5,20}$",
+    ErrorMessage = "Username dài 5-20 ký tự, chỉ chữ, số, dấu ., _, -.")]
+
+/* ===== Kiểm tra URL ===== */
+
+[Url(ErrorMessage = "URL không hợp lệ.")]
+
+/* ===== Kiểm tra giá tiền (hay gặp) ===== */
+
+[Range(1000, 100000000,
+    ErrorMessage = "Giá phải từ 1.000 đến 100.000.000.")]
+
+/* ===== Kiểm tra số lượng sản phẩm ===== */
+
+[Range(1, 9999, 
+    ErrorMessage = "Số lượng phải từ 1 đến 9999.")]
+
+/* ===== Kiểm tra mã code (hay thi) ===== */
+
+[RegularExpression(@"^[A-Z0-9]{6,10}$",
+    ErrorMessage = "Mã phải in hoa và gồm 6–10 ký tự.")]
+
+/* ===== Kiểm tra địa chỉ ===== */
+
+[RegularExpression(@"^[a-zA-Z0-9\s,./-]+$",
+    ErrorMessage = "Địa chỉ không chứa ký tự đặc biệt sai quy định.")]
+
+/* ===== Kiểm tra ngày tháng ===== */
+
+[DataType(DataType.Date)]
+[DisplayFormat(ApplyFormatInEditMode = true, DataFormatString = "{0:yyyy-MM-dd}")]
